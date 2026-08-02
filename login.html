@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Access</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .auth-container {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    .auth-container h2 { margin-top: 0; margin-bottom: 0.5rem; font-size: 1.5rem; }
+    .auth-container p { color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .form-group label { font-weight: 600; font-size: 0.875rem; color: #334155; }
+    .form-group input {
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .form-group input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    #loginBtn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #2563eb;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #loginBtn:hover { background-color: #1d4ed8; }
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      display: none;
+    }
+    .form-status.show { display: block; }
+    .form-status.error { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Lessons Portal</h2>
+    <p>Enter the student password sent to your WhatsApp to view class videos.</p>
+
+    <form id="passwordForm">
+      <div class="form-group">
+        <label for="accessPassword">Access Password</label>
+        <input type="password" id="accessPassword" placeholder="Enter password" required />
+      </div>
+      <button type="submit" id="loginBtn">Unlock Lessons</button>
+    </form>
+
+    <div id="loginStatus" class="form-status"></div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
